@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { LoaderCircle } from "lucide-react";
 import { Check } from "lucide-react";
 import {
   AppointmentFormData,
@@ -364,14 +365,14 @@ function NavButtons({
         type="button"
         onClick={onBack}
         disabled={step === 1}
-        className="px-5 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-700 disabled:opacity-0 disabled:pointer-events-none transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] rounded-[2px]"
+        className="px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 disabled:opacity-0 disabled:pointer-events-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] rounded-[2px]"
       >
         ← Back
       </button>
       {step < totalSteps ? (
         <button
           type="submit"
-          className="px-7 py-2.5 bg-[#013565] text-white text-sm font-semibold rounded-[2px] hover:bg-[#0A2E58] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] focus-visible:ring-offset-2"
+          className="px-7 py-3 bg-[#013565] text-white text-sm font-semibold rounded-[2px] hover:bg-[#0A2E58] active:bg-[#071E3D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] focus-visible:ring-offset-2"
         >
           Continue →
         </button>
@@ -379,10 +380,15 @@ function NavButtons({
         <button
           type="submit"
           disabled={submitting}
-          className="px-7 py-2.5 bg-[#013565] text-white text-sm font-semibold rounded-[2px] hover:bg-[#0A2E58] disabled:opacity-70 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] focus-visible:ring-offset-2"
+          className="min-w-40 px-7 py-3 bg-[#013565] text-white text-sm font-semibold rounded-[2px] hover:bg-[#0A2E58] active:bg-[#071E3D] disabled:opacity-70 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] focus-visible:ring-offset-2"
           aria-busy={submitting}
         >
-          {submitting ? "Submitting…" : "Submit Request"}
+          {submitting ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <LoaderCircle className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
+              Submitting…
+            </span>
+          ) : "Submit Request"}
         </button>
       )}
     </div>

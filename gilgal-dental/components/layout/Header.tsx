@@ -10,7 +10,7 @@ import { services } from "@/lib/data/servicesData";
 import { buildWhatsAppUrl } from "@/lib/data/clinicInfo";
 
 const linkCls =
-  "px-3 py-2 text-[0.8125rem] font-medium text-slate-600 hover:text-[#013565] rounded-[2px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]";
+  "relative px-3 py-2 text-[0.8125rem] font-medium text-slate-600 hover:text-[#013565] rounded-[2px] transition-colors duration-150 after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[#013565] after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +26,7 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === href : pathname === href || (href === "/services" && pathname.startsWith("/services/"));
   const navLinkClass = (href: string) =>
-    `${linkCls} ${isActive(href) ? "text-[#013565] bg-[#013565]/[0.05]" : ""}`;
+    `${linkCls} ${isActive(href) ? "text-[#013565] bg-[#013565]/[0.05] after:scale-x-100" : ""}`;
 
   const closeMobileMenu = () => {
     setMenuOpen(false);
@@ -166,6 +166,23 @@ export default function Header() {
                 {servicesOpen && (
                   <motion.div
                     id="services-dropdown"
+                    onKeyDown={(event) => {
+                      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+                      const items = Array.from(
+                        event.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]')
+                      );
+                      if (items.length === 0) return;
+                      event.preventDefault();
+                      const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+                      const nextIndex = event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                        ? items.length - 1
+                        : event.key === "ArrowDown"
+                        ? (currentIndex + 1) % items.length
+                        : (currentIndex - 1 + items.length) % items.length;
+                      items[nextIndex].focus();
+                    }}
                     initial={{ opacity: 0, y: -6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -4, scale: 0.98 }}
@@ -227,7 +244,7 @@ export default function Header() {
           <button
             type="button"
             ref={mobileMenuTriggerRef}
-            className="lg:hidden p-2 rounded-[2px] text-slate-600 hover:text-[#013565] hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]"
+            className="lg:hidden p-3 rounded-[2px] text-slate-600 hover:text-[#013565] hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]"
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
@@ -285,7 +302,7 @@ export default function Header() {
                   type="button"
                   ref={closeMenuButtonRef}
                   onClick={closeMobileMenu}
-                  className="p-2 rounded-[2px] text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]"
+                  className="p-3 rounded-[2px] text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565]"
                   aria-label="Close navigation menu"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />

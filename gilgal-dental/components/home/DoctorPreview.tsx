@@ -104,7 +104,7 @@ export default function DoctorPreview() {
               className="text-[#C8A96E] text-sm font-medium mb-8"
               style={{ letterSpacing: "0.05em" }}
             >
-              Principal Dentist&nbsp;&nbsp;·&nbsp;&nbsp;General &amp; Restorative Dentistry
+              Principal Dentist
             </motion.p>
 
             {/* Experience figures — editorial, not dashboard */}

@@ -223,28 +223,34 @@ export default function Hero() {
                 {/* Progress dots as thin lines */}
                 <div
                   className="flex items-center gap-1.5"
-                  role="tablist"
-                  aria-label="Select slide"
+                  role="group"
+                  aria-label="Choose hero slide"
                 >
                   {slides.map((_, i) => (
                     <button
                       key={i}
-                      role="tab"
-                      aria-selected={i === current}
+                      type="button"
+                      aria-pressed={i === current}
                       aria-label={`Slide ${i + 1}`}
                       onClick={() => setCurrent(i)}
-                      className={`h-0.5 rounded-full transition-all duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white ${
-                        i === current ? "w-8 bg-white" : "w-3.5 bg-white/35 hover:bg-white/55"
-                      }`}
-                    />
+                      className="group flex h-10 w-10 items-center justify-center rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-0.5 rounded-full transition-[width,background-color] duration-300 ${
+                          i === current ? "w-8 bg-white" : "w-3.5 bg-white/35 group-hover:bg-white/55"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 
                 {/* Prev / next */}
                 <div className="flex items-center gap-1">
                   <button
+                    type="button"
                     onClick={prev}
-                    className="w-7 h-7 bg-white/12 hover:bg-white/25 flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                    className="w-11 h-11 bg-white/12 hover:bg-white/25 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     style={{ borderRadius: "2px" }}
                     aria-label="Previous image"
                   >
@@ -253,8 +259,9 @@ export default function Hero() {
                     </svg>
                   </button>
                   <button
+                    type="button"
                     onClick={next}
-                    className="w-7 h-7 bg-white/12 hover:bg-white/25 flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                    className="w-11 h-11 bg-white/12 hover:bg-white/25 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     style={{ borderRadius: "2px" }}
                     aria-label="Next image"
                   >

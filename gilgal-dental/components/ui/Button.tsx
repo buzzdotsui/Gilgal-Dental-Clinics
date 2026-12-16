@@ -52,12 +52,13 @@ export function Button({
 }: ButtonProps) {
   // Strictly rectangular — no pill buttons per design spec
   const baseStyles =
-    "inline-flex items-center gap-2.5 rounded-[2px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none tracking-[0.01em]";
+    "inline-flex items-center justify-center gap-2.5 rounded-[2px] transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 select-none tracking-[0.01em]";
 
   const classes = cn(
     baseStyles,
     variantStyles[variant],
     sizeStyles[size],
+    disabled && "opacity-60 cursor-not-allowed pointer-events-none",
     className
   );
 
@@ -70,14 +71,22 @@ export function Button({
           rel="noopener noreferrer"
           className={classes}
           aria-label={ariaLabel}
-          onClick={onClick}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : undefined}
+          onClick={(event) => {
+            if (disabled) event.preventDefault();
+            else onClick?.();
+          }}
         >
           {children}
         </a>
       );
     }
     return (
-      <Link href={href} className={classes} aria-label={ariaLabel} onClick={onClick}>
+      <Link href={href} className={classes} aria-label={ariaLabel} aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : undefined} onClick={(event) => {
+        if (disabled) event.preventDefault();
+        else onClick?.();
+      }}>
         {children}
       </Link>
     );
