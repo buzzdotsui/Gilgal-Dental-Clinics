@@ -81,18 +81,32 @@ export default function ContactPreview() {
             <p className="text-overline mb-4">Contact</p>
             <div className="space-y-2.5 mb-8">
               <a
-                href="tel:+2348099906233"
+                href={clinicInfo.phones[0].href}
                 className="block text-slate-600 text-sm hover:text-[#013565] transition-colors focus-visible:outline-none focus-visible:underline"
-                aria-label="Call +234 809 990 6233"
+                aria-label={`Call ${clinicInfo.phones[0].number}`}
               >
-                +234 809 990 6233
+                {clinicInfo.phones[0].number}
               </a>
+              <div className="pt-1">
+                <p className="text-overline mb-2">Reception</p>
+                <div className="space-y-1.5">
+                  {clinicInfo.receptionPhones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      className="block text-slate-600 text-sm hover:text-[#013565] transition-colors focus-visible:outline-none focus-visible:underline"
+                    >
+                      {phone.number}
+                    </a>
+                  ))}
+                </div>
+              </div>
               <a
-                href="mailto:gilgaldentalclinics@gmail.com"
+                href={clinicInfo.emails[0].href}
                 className="block text-slate-600 text-sm hover:text-[#013565] transition-colors break-all focus-visible:outline-none focus-visible:underline"
-                aria-label="Email gilgaldentalclinics@gmail.com"
+                aria-label={`Email ${clinicInfo.emails[0].address}`}
               >
-                gilgaldentalclinics@gmail.com
+                {clinicInfo.emails[0].address}
               </a>
             </div>
             <Link

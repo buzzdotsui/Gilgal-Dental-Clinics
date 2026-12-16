@@ -14,7 +14,10 @@ export const clinicInfo = {
     { number: "+234 809 990 6233", href: "tel:+2348099906233", primary: true },
     { number: "+234 1 293 0857", href: "tel:+23412930857", primary: false },
     { number: "+234 802 303 7638", href: "tel:+2348023037638", primary: false },
-    { number: "+234 802 668 3131", href: "tel:+2348026683131", primary: false },
+  ],
+  receptionPhones: [
+    { number: "0802 668 3131", href: "tel:+2348026683131" },
+    { number: "0906 624 6300", href: "tel:+2349066246300" },
   ],
   emails: [
     { address: "gilgaldentalclinics@gmail.com", href: "mailto:gilgaldentalclinics@gmail.com", primary: true },

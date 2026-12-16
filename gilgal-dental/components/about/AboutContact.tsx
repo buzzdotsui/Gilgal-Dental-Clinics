@@ -87,6 +87,20 @@ export default function AboutContact() {
                 >
                   {clinicInfo.phones[0].number}
                 </a>
+                <div className="pt-2">
+                  <p className="text-overline mb-2">Reception</p>
+                  <div className="space-y-2">
+                    {clinicInfo.receptionPhones.map((phone) => (
+                      <a
+                        key={phone.href}
+                        href={phone.href}
+                        className="block text-sm text-slate-700 hover:text-[#013565] transition-colors focus-visible:outline-none focus-visible:underline"
+                      >
+                        {phone.number}
+                      </a>
+                    ))}
+                  </div>
+                </div>
                 <a
                   href={clinicInfo.emails[0].href}
                   className="block text-sm text-slate-700 hover:text-[#013565] transition-colors break-all focus-visible:outline-none focus-visible:underline"

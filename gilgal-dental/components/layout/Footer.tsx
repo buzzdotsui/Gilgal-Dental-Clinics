@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { clinicInfo } from "@/lib/data/clinicInfo";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -170,18 +171,32 @@ export default function Footer() {
             </p>
             <div className="space-y-1.5">
               <a
-                href="tel:+2348099906233"
+                href={clinicInfo.phones[0].href}
                 className="block text-white/70 hover:text-white text-sm transition-colors focus-visible:outline-none focus-visible:underline underline-offset-4"
-                aria-label="Call +234 809 990 6233"
+                aria-label={`Call ${clinicInfo.phones[0].number}`}
               >
-                +234 809 990 6233
+                {clinicInfo.phones[0].number}
               </a>
+              <div className="pt-2">
+                <p className="text-white/65 mb-1.5" style={{ fontSize: "0.625rem", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                  Reception
+                </p>
+                {clinicInfo.receptionPhones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="block text-white/70 hover:text-white text-sm transition-colors focus-visible:outline-none focus-visible:underline underline-offset-4"
+                  >
+                    {phone.number}
+                  </a>
+                ))}
+              </div>
               <a
-                href="mailto:gilgaldentalclinics@gmail.com"
+                href={clinicInfo.emails[0].href}
                 className="block text-white/70 hover:text-white text-sm transition-colors break-all focus-visible:outline-none focus-visible:underline underline-offset-4"
-                aria-label="Email gilgaldentalclinics@gmail.com"
+                aria-label={`Email ${clinicInfo.emails[0].address}`}
               >
-                gilgaldentalclinics@gmail.com
+                {clinicInfo.emails[0].address}
               </a>
             </div>
           </div>

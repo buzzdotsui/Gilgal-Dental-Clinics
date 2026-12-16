@@ -83,6 +83,23 @@ export default function ContactPage() {
                   </ul>
                 </div>
 
+                {/* Reception */}
+                <div className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-3 sm:gap-8 py-7 border-b border-[#E2DFD9]">
+                  <p className="text-overline">Reception</p>
+                  <ul className="space-y-2" role="list">
+                    {clinicInfo.receptionPhones.map((phone) => (
+                      <li key={phone.href}>
+                        <a
+                          href={phone.href}
+                          className="text-sm text-slate-500 hover:text-[#013565] transition-colors focus-visible:outline-none focus-visible:underline"
+                        >
+                          {phone.number}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 {/* Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-3 sm:gap-8 py-7 border-b border-[#E2DFD9]">
                   <p className="text-overline">Email</p>

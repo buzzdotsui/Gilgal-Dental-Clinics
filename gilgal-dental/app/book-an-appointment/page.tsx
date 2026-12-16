@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import AppointmentForm from "@/components/appointment/AppointmentForm";
+import { clinicInfo } from "@/lib/data/clinicInfo";
 
 export const metadata: Metadata = {
   title: { absolute: "Book an Appointment | Gilgal Dental Clinics — Ikoyi, Lagos" },
@@ -60,17 +61,27 @@ export default function BookAnAppointmentPage() {
             <div className="border-t border-[#E2DFD9] pt-6 space-y-2 text-sm text-slate-500">
               <p>
                 <span className="font-medium text-slate-700">Phone: </span>
-                <a href="tel:+2348099906233" className="hover:text-[#013565] transition-colors">
-                  +234 809 990 6233
+                <a href={clinicInfo.phones[0].href} className="hover:text-[#013565] transition-colors">
+                  {clinicInfo.phones[0].number}
                 </a>
               </p>
+              <div>
+                <p className="font-medium text-slate-700 mb-1">Reception</p>
+                <div className="space-y-1">
+                  {clinicInfo.receptionPhones.map((phone) => (
+                    <a key={phone.href} href={phone.href} className="block hover:text-[#013565] transition-colors">
+                      {phone.number}
+                    </a>
+                  ))}
+                </div>
+              </div>
               <p>
                 <span className="font-medium text-slate-700">Email: </span>
                 <a
-                  href="mailto:gilgaldentalclinics@gmail.com"
+                  href={clinicInfo.emails[0].href}
                   className="hover:text-[#013565] transition-colors break-all"
                 >
-                  gilgaldentalclinics@gmail.com
+                  {clinicInfo.emails[0].address}
                 </a>
               </p>
               <p>
