@@ -63,7 +63,7 @@ export default function RestorativeSpotlight() {
               letterSpacing: "-0.01em",
             }}
           >
-            Experienced hands. Considered care.
+            Experienced hands. Considerate care.
           </motion.h2>
 
           <motion.p
@@ -71,8 +71,7 @@ export default function RestorativeSpotlight() {
             className="text-white/70 mb-16 max-w-xl"
             style={{ fontSize: "1.0625rem", lineHeight: 1.65 }}
           >
-            Dr. Osaze Ugbo brings over 26 years of clinical experience, with a special
-            interest in restorative dentistry and a proven track record in dental implant treatment.
+            Dr. Osaze Ugbo brings over 26 years of clinical experience, with a special interest in restorative dentistry and a proven track record in dental implant treatment.
           </motion.p>
 
           {/* Two disciplines — horizontal rule separated */}

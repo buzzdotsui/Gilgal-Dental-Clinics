@@ -9,16 +9,16 @@ import { ArrowRight } from "lucide-react";
 // Clinic imagery establishes the practice; the doctor's portrait is reserved for /our-dentist.
 const slides = [
   {
-    src: "/images/phase35/clinic-1.png",
-    alt: "Gilgal Dental Clinics exterior in Ikoyi, Lagos",
-  },
-  {
     src: "/images/phase35/clinic-2.png",
     alt: "Gilgal Dental Clinics — modern dental treatment room, Ikoyi Lagos",
   },
   {
-    src: "/images/phase35/clinic-3.png",
-    alt: "Gilgal Dental Clinics — professional clinical environment",
+    src: "/images/home/gilgal-dental-clinic-facade.png",
+    alt: "Facade of Gilgal Dental Clinics in Ikoyi, Lagos",
+  },
+  {
+    src: "/images/home/bright-gilgal-dental-clinic-exterior.png",
+    alt: "Bright exterior of Gilgal Dental Clinics in Ikoyi, Lagos",
   },
 ];
 

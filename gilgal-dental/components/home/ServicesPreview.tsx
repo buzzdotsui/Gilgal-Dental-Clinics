@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -60,6 +61,18 @@ export default function ServicesPreview() {
       aria-labelledby="services-heading"
     >
       <div className="container-site">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-start">
+          <div className="relative w-full overflow-hidden rounded-[4px] bg-[#E2DFD9] aspect-[4/5] lg:min-h-[42rem] lg:aspect-auto">
+            <Image
+              src="/images/phase35/general-dentistry.png"
+              alt="Dental hygienist examining a patient during a preventive dental visit"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+            />
+          </div>
+
+          <div>
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div>
@@ -94,7 +107,7 @@ export default function ServicesPreview() {
             <div key={cat.number} role="listitem">
               <Link
                 href={cat.href}
-                className="group grid grid-cols-[3rem_1fr_auto] lg:grid-cols-[3.5rem_1.5fr_2fr_auto] gap-4 lg:gap-8 items-center py-5 border-b border-[#E2DFD9] hover:bg-[#F4F3F1] transition-colors duration-150 -mx-4 px-4 lg:-mx-6 lg:px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] rounded-[2px]"
+                className="group grid grid-cols-[3rem_1fr_auto] xl:grid-cols-[3.5rem_1.5fr_2fr_auto] gap-4 xl:gap-8 items-center py-5 border-b border-[#E2DFD9] hover:bg-[#F4F3F1] transition-colors duration-150 -mx-4 px-4 lg:-mx-6 lg:px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#013565] rounded-[2px]"
                 aria-label={`${cat.label}: ${cat.description}`}
               >
                 {/* Number */}
@@ -116,7 +129,7 @@ export default function ServicesPreview() {
 
                 {/* Description — hidden on mobile */}
                 <span
-                  className="hidden lg:block text-slate-400 group-hover:text-slate-500 transition-colors duration-150"
+                  className="hidden xl:block text-slate-400 group-hover:text-slate-500 transition-colors duration-150"
                   style={{ fontSize: "0.875rem", lineHeight: 1.55 }}
                 >
                   {cat.description}
@@ -129,6 +142,8 @@ export default function ServicesPreview() {
               </Link>
             </div>
           ))}
+        </div>
+          </div>
         </div>
       </div>
     </section>

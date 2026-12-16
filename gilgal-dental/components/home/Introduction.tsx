@@ -60,16 +60,16 @@ export default function Introduction() {
           </div>
 
           {/* Right: large photography */}
-          <div className="relative hidden lg:block">
+          <div className="relative">
             <div
               className="relative w-full overflow-hidden bg-[#E2DFD9]"
-              style={{ aspectRatio: "3/4", borderRadius: "4px" }}
+              style={{ aspectRatio: "4/3", borderRadius: "4px" }}
             >
               <Image
-                src="/images/phase35/general-dentistry.png"
-                alt="Dental hygienist examining a patient during a preventive dental visit"
+                src="/images/home/bright-modern-dental-clinic-reception.png"
+                alt="Bright, modern reception area at Gilgal Dental Clinics"
                 fill
-                className="object-contain object-center"
+                className="object-cover object-center"
                 sizes="50vw"
               />
               <div

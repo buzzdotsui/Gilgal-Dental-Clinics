@@ -10,6 +10,7 @@ export interface ServiceData {
   title: string;
   image: string;
   imageAlt: string;
+  imageFit?: "contain" | "cover";
   tagline: string;
   shortDescription: string;
   heroHeadline: string;
@@ -29,8 +30,9 @@ export const services: ServiceData[] = [
     icon: Stethoscope,
     number: "01",
     title: "General Dentistry",
-    image: "/images/patient-smiling.jpg",
-    imageAlt: "Dentist discussing a smile assessment with a patient during a general dentistry visit",
+    image: "/images/services/modern-teal-dental-operatory.png",
+    imageAlt: "Modern teal dental operatory at Gilgal Dental Clinics",
+    imageFit: "cover",
     tagline: "Routine care that keeps your smile healthy.",
     shortDescription: "Routine examinations, cleanings, fillings, and preventive care to maintain your oral health.",
     heroHeadline: "Your oral health, in experienced hands.",
